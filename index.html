@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEAD OF BAPHOMET</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000000 100%);
+            color: #00ffff;
+            font-family: 'Orbitron', 'Courier New', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 4em;
+            font-weight: 900;
+            margin-bottom: 60px;
+            text-align: center;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            letter-spacing: 3px;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .category {
+            margin: 40px 0;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scan 4s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .category-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ff00ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+        
+        .result {
+            font-size: 1.8em;
+            padding: 25px;
+            border: 2px solid rgba(255, 0, 255, 0.5);
+            margin: 20px 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ffff;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            position: relative;
+            font-weight: 400;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .result:not(:empty) {
+            border-color: #00ffff;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.3),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1); }
+            to { box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), inset 0 0 30px rgba(0, 255, 255, 0.2); }
+        }
+        
+        .coordinates-result {
+            color: #00ff88;
+            border-color: #00ff88;
+        }
+        
+        .coordinates-result:not(:empty) {
+            box-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.3),
+                inset 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+        
+        .temporal-result {
+            font-size: 1.5em;
+            color: #ffff00;
+            border-color: #ffff00;
+        }
+        
+        .temporal-result:not(:empty) {
+            box-shadow: 
+                0 0 20px rgba(255, 255, 0, 0.3),
+                inset 0 0 20px rgba(255, 255, 0, 0.1);
+        }
+        
+        .communication-result {
+            color: #ff8800;
+            border-color: #ff8800;
+        }
+        
+        .communication-result:not(:empty) {
+            box-shadow: 
+                0 0 20px rgba(255, 136, 0, 0.3),
+                inset 0 0 20px rgba(255, 136, 0, 0.1);
+        }
+        
+        .purpose-result {
+            color: #8800ff;
+            border-color: #8800ff;
+        }
+        
+        .purpose-result:not(:empty) {
+            box-shadow: 
+                0 0 20px rgba(136, 0, 255, 0.3),
+                inset 0 0 20px rgba(136, 0, 255, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(45deg, rgba(255, 0, 255, 0.2), rgba(0, 255, 255, 0.2));
+            color: #00ffff;
+            border: 2px solid #ff00ff;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 15px 5px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.3), rgba(255, 0, 255, 0.3));
+            border-color: #00ffff;
+            color: #ffffff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .generate-all {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid rgba(255, 0, 255, 0.3);
+            text-align: center;
+            position: relative;
+        }
+        
+        .generate-all::before {
+            content: '◊ ◊ ◊';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000000 100%);
+            color: #ff00ff;
+            padding: 0 20px;
+            font-size: 1.5em;
+        }
+        
+        .generate-all button {
+            font-size: 1.3em;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3));
+            border: 3px solid #ff00ff;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
+        }
+        
+        .generate-all button:hover {
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+            transform: translateY(-3px) scale(1.05);
+        }
+        
+        /* Glitch effect for empty results */
+        .result:empty::after {
+            content: '▓▓▓ AWAITING SIGNAL ▓▓▓';
+            color: rgba(255, 0, 255, 0.3);
+            font-size: 0.8em;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HEAD OF BAPHOMET</h1>
+        
+        <div class="category">
+            <div class="category-title">◊ Transpersonal Manifestation ◊</div>
+            <div class="result" id="manifestation-result"></div>
+            <button onclick="generateManifestation()">⟨ MANIFEST ⟩</button>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">◊ Beyul ◊</div>
+            <div class="result" id="beyul-result"></div>
+            <button onclick="generateBeyul()">⟨ LOCATE ⟩</button>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">◊ Temporal Point ◊</div>
+            <div class="result" id="temporal-result"></div>
+            <button onclick="generateTemporal()">⟨ SYNCHRONIZE ⟩</button>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">◊ Communication Mechanism ◊</div>
+            <div class="result" id="communication-result"></div>
+            <button onclick="generateCommunication()">⟨ CHANNEL ⟩</button>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">◊ Purpose of Transmission ◊</div>
+            <div class="result" id="purpose-result"></div>
+            <button onclick="generatePurpose()">⟨ DECODE ⟩</button>
+        </div>
+        
+        <div class="generate-all">
+            <button onclick="generateAll()">⟨⟨ INITIATE FULL PROTOCOL ⟩⟩</button>
+        </div>
+    </div>
+
+    <script>
+        const transpersonalManifestations = [
+            "Baphomet", "Abuldiz", "Aiwaz", "N'aton", "Ultraviolet", "Xixaar", 
+            "The Arm", "Bobby Briggs", "Jesus", "Satan", "Michael", "Blue Dog", 
+            "Gabriel", "Per-Set-Hir", "Avavago Aspiaon", "Mami Wata", "LAM", 
+            "Seshat", "Sopdet", "Medjed", "Gordon Cole", "Agent Cooper", 
+            "Laura Palmer", "Thothis", "Horus", "Maat", "Phillip Jeffries", 
+            "Leland Palmer", "Sarah Palmer", "Judy", "Mike", "Killer Bob", 
+            "St. Clair", "Chyren Selin", "Thuradane Vrix", "Jean Cocteau", 
+            "Cain", "John the Bapist", "Blood Mary Magdalene", "Asmodeus", 
+            "Ayjma", "Laykta", "Major Briggs", "St. Philomena", "Eris", 
+            "Babalon", "Choronzon", "Laughing Ghost", "Little Wind", "Eagle", 
+            "Leopard", "Master Charlie", "Fellini", "Frater Damon", "Firebird", 
+            "Tarcan", "Frandoor", "Baron Samedi", "Quazgaa", "Yoohop", 
+            "Andantio", "Ishta", "Jessup", "Azazel-Aylin", "Heqet", 
+            "Frog Queen", "Agent 111", "Agent 222", "Agent 333", "Agent 444", 
+            "Agent 777", "Agent 888", "Herulayka", "Omazeze", "Kali", 
+            "Mystere Royale", "BLACK GODDESS OF SPACE MAHAKALI", "LES HOUDEAUX", 
+            "THOUSAND-LITTLE-FOOTSTEPS", "TOILE-D'ARAIGNEE", "MYSTERE ARAIGNEE", 
+            "Ti-Zariguin", "FATHER LOA BARON ZARIGUIN", "Jacques de Molay", 
+            "Lucky Crimson", "King Felix", "Cagliostro", "Inanna", "Odin", 
+            "Legbha", "Samedi", "John the Evangelist", "Hathor", "NisuHeqet", 
+            "Woodsman"
+        ];
+
+        const beyulLocations = [
+            "Sagittarius A*", "Betelgeuse", "Ubbo Sathla", "Sirius", "Sirius B", 
+            "Sirius C", "Kether", "Chokmah", "Binah", "Chesed", "Gheburah", 
+            "Tiphereth", "Netzach", "Hod", "Yesod", "Malkuth", "Black Lodge", 
+            "White Lodge", "The Abyss", "Red Room", "Pink Room", "Gold Room", 
+            "Super's", "Judy's Jungle", "Lemuria", "Atlantis", "Pleroma", 
+            "Door to Nowhere", "Twin Peaks", "Buckhorn", "Las Vegas", 
+            "The University", "Palm Tree Garden", "Black Iron Prison", "The Zone"
+        ];
+
+        const communicationMechanisms = [
+            "Spirit Box Radio",
+            "Physical Mediumship",
+            "Reality Scry",
+            "Magick Mirror",
+            "Meditation",
+            "Dream Vision"
+        ];
+
+        const transmissionPurposes = [
+            "Ritual",
+            "Quest",
+            "Socio-Political Intel",
+            "Magicko-Mystico-Religious Intel",
+            "Personal Message",
+            "Warning"
+        ];
+
+        const months = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function generateRandomCoordinates() {
+            const lat = (Math.random() * 180 - 90).toFixed(6);
+            const lng = (Math.random() * 360 - 180).toFixed(6);
+            const latDir = lat >= 0 ? 'N' : 'S';
+            const lngDir = lng >= 0 ? 'E' : 'W';
+            return `${Math.abs(lat)}°${latDir}, ${Math.abs(lng)}°${lngDir}`;
+        }
+
+        function generateRandomDate() {
+            const year = Math.floor(Math.random() * 20001) - 10000;
+            const month = getRandomItem(months);
+            const day = Math.floor(Math.random() * 28) + 1;
+            const dayWithSuffix = addOrdinalSuffix(day);
+            
+            if (year <= 0) {
+                return `${month} ${dayWithSuffix}, ${Math.abs(year)} BCE`;
+            } else {
+                return `${month} ${dayWithSuffix}, ${year} CE`;
+            }
+        }
+
+        function addOrdinalSuffix(day) {
+            if (day >= 11 && day <= 13) {
+                return day + "th";
+            }
+            switch (day % 10) {
+                case 1: return day + "st";
+                case 2: return day + "nd";
+                case 3: return day + "rd";
+                default: return day + "th";
+            }
+        }
+
+        function generateManifestation() {
+            const result = getRandomItem(transpersonalManifestations);
+            document.getElementById('manifestation-result').textContent = result;
+        }
+
+        function generateBeyul() {
+            const resultDiv = document.getElementById('beyul-result');
+            const choice = Math.floor(Math.random() * 2);
+            
+            if (choice === 0) {
+                const location = getRandomItem(beyulLocations);
+                resultDiv.textContent = location;
+                resultDiv.className = 'result';
+            } else {
+                const coordinates = generateRandomCoordinates();
+                resultDiv.textContent = coordinates;
+                resultDiv.className = 'result coordinates-result';
+            }
+        }
+
+        function generateTemporal() {
+            const date = generateRandomDate();
+            const resultDiv = document.getElementById('temporal-result');
+            resultDiv.textContent = date;
+            resultDiv.className = 'result temporal-result';
+        }
+
+        function generateCommunication() {
+            const mechanism = getRandomItem(communicationMechanisms);
+            const resultDiv = document.getElementById('communication-result');
+            resultDiv.textContent = mechanism;
+            resultDiv.className = 'result communication-result';
+        }
+
+        function generatePurpose() {
+            const purpose = getRandomItem(transmissionPurposes);
+            const resultDiv = document.getElementById('purpose-result');
+            resultDiv.textContent = purpose;
+            resultDiv.className = 'result purpose-result';
+        }
+
+        function generateAll() {
+            generateManifestation();
+            generateBeyul();
+            generateTemporal();
+            generateCommunication();
+            generatePurpose();
+        }
+    </script>
+</body>
+</html>
