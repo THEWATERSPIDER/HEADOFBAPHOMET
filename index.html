@@ -3,270 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HEAD OF BAPHOMET</title>
+    <title>THE HEAD OF BAPHOMET</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
         body {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000000 100%);
-            color: #00ffff;
-            font-family: 'Orbitron', 'Courier New', monospace;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-        
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: -1;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            padding: 50px;
+            line-height: 1.6;
         }
         
         .container {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
-            padding: 40px 20px;
-            position: relative;
         }
         
         h1 {
-            font-size: 4em;
-            font-weight: 900;
-            margin-bottom: 60px;
-            text-align: center;
-            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient 3s ease infinite;
-            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
-            letter-spacing: 3px;
-        }
-        
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            font-size: 3em;
+            margin-bottom: 50px;
+            font-weight: normal;
         }
         
         .category {
-            margin: 40px 0;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            border-radius: 10px;
-            padding: 25px;
-            backdrop-filter: blur(10px);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .category::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #00ffff, transparent);
-            animation: scan 4s linear infinite;
-        }
-        
-        @keyframes scan {
-            0% { left: -100%; }
-            100% { left: 100%; }
+            margin: 30px 0;
         }
         
         .category-title {
-            font-size: 1.3em;
-            font-weight: 700;
+            font-size: 1.5em;
             margin-bottom: 20px;
-            color: #ff00ff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-align: center;
-            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+            font-weight: normal;
         }
         
         .result {
-            font-size: 1.8em;
-            padding: 25px;
-            border: 2px solid rgba(255, 0, 255, 0.5);
+            font-size: 2em;
+            padding: 20px;
+            border: 2px solid #000000;
             margin: 20px 0;
-            min-height: 80px;
+            min-height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #00ffff;
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 8px;
-            position: relative;
-            font-weight: 400;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        
-        .result:not(:empty) {
-            border-color: #00ffff;
-            box-shadow: 
-                0 0 20px rgba(0, 255, 255, 0.3),
-                inset 0 0 20px rgba(0, 255, 255, 0.1);
-            animation: pulse 2s ease-in-out infinite alternate;
-        }
-        
-        @keyframes pulse {
-            from { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1); }
-            to { box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), inset 0 0 30px rgba(0, 255, 255, 0.2); }
-        }
-        
-        .coordinates-result {
-            color: #00ff88;
-            border-color: #00ff88;
-        }
-        
-        .coordinates-result:not(:empty) {
-            box-shadow: 
-                0 0 20px rgba(0, 255, 136, 0.3),
-                inset 0 0 20px rgba(0, 255, 136, 0.1);
-        }
-        
-        .temporal-result {
-            font-size: 1.5em;
-            color: #ffff00;
-            border-color: #ffff00;
-        }
-        
-        .temporal-result:not(:empty) {
-            box-shadow: 
-                0 0 20px rgba(255, 255, 0, 0.3),
-                inset 0 0 20px rgba(255, 255, 0, 0.1);
-        }
-        
-        .communication-result {
-            color: #ff8800;
-            border-color: #ff8800;
-        }
-        
-        .communication-result:not(:empty) {
-            box-shadow: 
-                0 0 20px rgba(255, 136, 0, 0.3),
-                inset 0 0 20px rgba(255, 136, 0, 0.1);
-        }
-        
-        .purpose-result {
-            color: #8800ff;
-            border-color: #8800ff;
-        }
-        
-        .purpose-result:not(:empty) {
-            box-shadow: 
-                0 0 20px rgba(136, 0, 255, 0.3),
-                inset 0 0 20px rgba(136, 0, 255, 0.1);
+            background-color: #ffffff;
         }
         
         button {
-            background: linear-gradient(45deg, rgba(255, 0, 255, 0.2), rgba(0, 255, 255, 0.2));
-            color: #00ffff;
-            border: 2px solid #ff00ff;
-            padding: 15px 35px;
-            font-size: 1.1em;
-            font-weight: 700;
+            background-color: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+            padding: 15px 30px;
+            font-size: 1.2em;
             cursor: pointer;
-            margin: 15px 5px;
-            font-family: 'Orbitron', monospace;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 25px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
-        }
-        
-        button:hover::before {
-            left: 100%;
+            margin: 10px;
+            font-family: 'Courier New', monospace;
         }
         
         button:hover {
-            background: linear-gradient(45deg, rgba(0, 255, 255, 0.3), rgba(255, 0, 255, 0.3));
-            border-color: #00ffff;
+            background-color: #000000;
             color: #ffffff;
-            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
-            transform: translateY(-2px);
         }
         
         .generate-all {
-            margin-top: 60px;
-            padding-top: 40px;
-            border-top: 2px solid rgba(255, 0, 255, 0.3);
-            text-align: center;
-            position: relative;
-        }
-        
-        .generate-all::before {
-            content: '◊ ◊ ◊';
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000000 100%);
-            color: #ff00ff;
-            padding: 0 20px;
-            font-size: 1.5em;
-        }
-        
-        .generate-all button {
-            font-size: 1.3em;
-            padding: 20px 50px;
-            background: linear-gradient(45deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3));
-            border: 3px solid #ff00ff;
-            box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
-        }
-        
-        .generate-all button:hover {
-            box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
-            transform: translateY(-3px) scale(1.05);
-        }
-        
-        /* Glitch effect for empty results */
-        .result:empty::after {
-            content: '▓▓▓ AWAITING SIGNAL ▓▓▓';
-            color: rgba(255, 0, 255, 0.3);
-            font-size: 0.8em;
-            animation: glitch 2s infinite;
-        }
-        
-        @keyframes glitch {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.1; }
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #000000;
         }
     </style>
 </head>
@@ -275,37 +75,37 @@
         <h1>HEAD OF BAPHOMET</h1>
         
         <div class="category">
-            <div class="category-title">◊ Transpersonal Manifestation ◊</div>
+            <div class="category-title">TRANSPERSONAL MANIFESTATION</div>
             <div class="result" id="manifestation-result"></div>
-            <button onclick="generateManifestation()">⟨ MANIFEST ⟩</button>
+            <button onclick="generateManifestation()">MANIFEST</button>
         </div>
         
         <div class="category">
-            <div class="category-title">◊ Beyul ◊</div>
+            <div class="category-title">BEYUL</div>
             <div class="result" id="beyul-result"></div>
-            <button onclick="generateBeyul()">⟨ LOCATE ⟩</button>
+            <button onclick="generateBeyul()">LOCATE</button>
         </div>
         
         <div class="category">
-            <div class="category-title">◊ Temporal Point ◊</div>
+            <div class="category-title">TEMPORAL POINT</div>
             <div class="result" id="temporal-result"></div>
-            <button onclick="generateTemporal()">⟨ SYNCHRONIZE ⟩</button>
+            <button onclick="generateTemporal()">SYNCHRONIZE</button>
         </div>
         
         <div class="category">
-            <div class="category-title">◊ Communication Mechanism ◊</div>
+            <div class="category-title">COMMUNICATION MECHANISM</div>
             <div class="result" id="communication-result"></div>
-            <button onclick="generateCommunication()">⟨ CHANNEL ⟩</button>
+            <button onclick="generateCommunication()">CHANNEL</button>
         </div>
         
         <div class="category">
-            <div class="category-title">◊ Purpose of Transmission ◊</div>
+            <div class="category-title">PURPOSE OF TRANSMISSION</div>
             <div class="result" id="purpose-result"></div>
-            <button onclick="generatePurpose()">⟨ DECODE ⟩</button>
+            <button onclick="generatePurpose()">DECODE</button>
         </div>
         
         <div class="generate-all">
-            <button onclick="generateAll()">⟨⟨ INITIATE FULL PROTOCOL ⟩⟩</button>
+            <button onclick="generateAll()">GENERATE ALL</button>
         </div>
     </div>
 
@@ -420,7 +220,7 @@
             } else {
                 const coordinates = generateRandomCoordinates();
                 resultDiv.textContent = coordinates;
-                resultDiv.className = 'result coordinates-result';
+                resultDiv.className = 'result';
             }
         }
 
@@ -428,21 +228,21 @@
             const date = generateRandomDate();
             const resultDiv = document.getElementById('temporal-result');
             resultDiv.textContent = date;
-            resultDiv.className = 'result temporal-result';
+            resultDiv.className = 'result';
         }
 
         function generateCommunication() {
             const mechanism = getRandomItem(communicationMechanisms);
             const resultDiv = document.getElementById('communication-result');
             resultDiv.textContent = mechanism;
-            resultDiv.className = 'result communication-result';
+            resultDiv.className = 'result';
         }
 
         function generatePurpose() {
             const purpose = getRandomItem(transmissionPurposes);
             const resultDiv = document.getElementById('purpose-result');
             resultDiv.textContent = purpose;
-            resultDiv.className = 'result purpose-result';
+            resultDiv.className = 'result';
         }
 
         function generateAll() {
@@ -455,3 +255,4 @@
     </script>
 </body>
 </html>
+
