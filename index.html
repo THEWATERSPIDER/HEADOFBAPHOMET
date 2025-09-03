@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE HEAD OF BAPHOMET</title>
+    <title>HEAD OF BAPHOMET</title>
     <style>
         body {
             background-color: #ffffff;
@@ -144,6 +144,18 @@
             "The University", "Palm Tree Garden", "Black Iron Prison", "The Zone"
         ];
 
+        const temporalPoints = [
+            "Pure Future",
+            "Here and Now",
+            "Pure Past",
+            "Immediate Future",
+            "The Present of Another World",
+            "The Future of Another World",
+            "The Past of Another World",
+            "The Distant Past",
+            "The Distant Future"
+        ];
+
         const communicationMechanisms = [
             "Spirit Box Radio",
             "Physical Mediumship",
@@ -162,11 +174,6 @@
             "Warning"
         ];
 
-        const months = [
-            "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"
-        ];
-
         function getRandomItem(array) {
             return array[Math.floor(Math.random() * array.length)];
         }
@@ -177,31 +184,6 @@
             const latDir = lat >= 0 ? 'N' : 'S';
             const lngDir = lng >= 0 ? 'E' : 'W';
             return `${Math.abs(lat)}°${latDir}, ${Math.abs(lng)}°${lngDir}`;
-        }
-
-        function generateRandomDate() {
-            const year = Math.floor(Math.random() * 20001) - 10000;
-            const month = getRandomItem(months);
-            const day = Math.floor(Math.random() * 28) + 1;
-            const dayWithSuffix = addOrdinalSuffix(day);
-            
-            if (year <= 0) {
-                return `${month} ${dayWithSuffix}, ${Math.abs(year)} BCE`;
-            } else {
-                return `${month} ${dayWithSuffix}, ${year} CE`;
-            }
-        }
-
-        function addOrdinalSuffix(day) {
-            if (day >= 11 && day <= 13) {
-                return day + "th";
-            }
-            switch (day % 10) {
-                case 1: return day + "st";
-                case 2: return day + "nd";
-                case 3: return day + "rd";
-                default: return day + "th";
-            }
         }
 
         function generateManifestation() {
@@ -225,9 +207,9 @@
         }
 
         function generateTemporal() {
-            const date = generateRandomDate();
+            const temporalPoint = getRandomItem(temporalPoints);
             const resultDiv = document.getElementById('temporal-result');
-            resultDiv.textContent = date;
+            resultDiv.textContent = temporalPoint;
             resultDiv.className = 'result';
         }
 
