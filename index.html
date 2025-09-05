@@ -104,6 +104,18 @@
             <button onclick="generatePurpose()">DECODE</button>
         </div>
         
+        <div class="category">
+            <div class="category-title">MYSTIC NUMBER</div>
+            <div class="result" id="mystic-number-result"></div>
+            <button onclick="generateMysticNumber()">DIVINE</button>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">GEMATRIA CIPHER</div>
+            <div class="result" id="gematria-cipher-result"></div>
+            <button onclick="generateGematriaCipher()">CIPHER</button>
+        </div>
+        
         <div class="generate-all">
             <button onclick="generateAll()">GENERATE ALL</button>
         </div>
@@ -174,6 +186,14 @@
             "Warning"
         ];
 
+        const gematriaCiphers = [
+            "ALW",
+            "Angelic Gematria",
+            "A11",
+            "AQ",
+            "None"
+        ];
+
         function getRandomItem(array) {
             return array[Math.floor(Math.random() * array.length)];
         }
@@ -184,6 +204,11 @@
             const latDir = lat >= 0 ? 'N' : 'S';
             const lngDir = lng >= 0 ? 'E' : 'W';
             return `${Math.abs(lat)}°${latDir}, ${Math.abs(lng)}°${lngDir}`;
+        }
+
+        function generateMysticNumber() {
+            const number = Math.floor(Math.random() * 778); // 0-777 inclusive
+            document.getElementById('mystic-number-result').textContent = number;
         }
 
         function generateManifestation() {
@@ -227,12 +252,19 @@
             resultDiv.className = 'result';
         }
 
+        function generateGematriaCipher() {
+            const cipher = getRandomItem(gematriaCiphers);
+            document.getElementById('gematria-cipher-result').textContent = cipher;
+        }
+
         function generateAll() {
             generateManifestation();
             generateBeyul();
             generateTemporal();
             generateCommunication();
             generatePurpose();
+            generateMysticNumber();
+            generateGematriaCipher();
         }
     </script>
 </body>
